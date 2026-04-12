@@ -1,0 +1,51 @@
+menu "MQTT Configuration"
+
+    config MQTT_BROKER_URL
+        string "Broker URL"
+        default "mqtt://192.168.1.100"
+        help
+            MQTT broker URL. Format: mqtt://<host> or mqtts://<host>
+
+    config MQTT_PORT
+        int "Broker Port"
+        default 1883
+        help
+            MQTT broker port (default: 1883, TLS: 8883)
+
+    config MQTT_USERNAME
+        string "Username"
+        default ""
+        help
+            MQTT username (leave empty for no authentication)
+
+    config MQTT_PASSWORD
+        string "Password"
+        default ""
+        help
+            MQTT password
+
+    config MQTT_CLIENT_ID
+        string "Client ID"
+        default "esp32c3_presence"
+        help
+            Unique MQTT client ID
+
+    config MQTT_USE_SSL
+        bool "Enable TLS/SSL"
+        default n
+        help
+            Use encrypted MQTT connection (mqtts://)
+
+    config MQTT_TOPIC
+        string "MQTT Topic"
+        default "presence/room"
+        help
+            Topic for presence messages
+
+endmenu
+
+config WIFI_PROV_SERVICE_NAME
+    string "BLE Provisioning Service Name"
+    default "PROV_PRES_SENSOR"
+    help
+        BLE device name shown during Wi-Fi provisioning

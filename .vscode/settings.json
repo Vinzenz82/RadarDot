@@ -13,5 +13,6 @@
     "--background-index",
     "--query-driver=**",
     "--compile-commands-dir=/home/vinzenz/workspace/RadarDot/build"
-  ]
+  ],
+  "idf.flashType": "UART"
 }
